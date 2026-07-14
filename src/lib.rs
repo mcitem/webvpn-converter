@@ -54,7 +54,7 @@ impl Default for Config {
 }
 
 impl Config {
-    pub fn encrypt_url(&self, url: Url) -> Result<Url, Error> {
+    pub fn encrypt_url(&self, url: &Url) -> Result<Url, Error> {
         let host = url.host_str().ok_or(url::ParseError::EmptyHost)?;
 
         let scheme_port = match url.port() {
@@ -78,7 +78,7 @@ impl Config {
         Ok(result)
     }
 
-    pub fn decrypt_url(&self, url: Url) -> Result<Url, Error> {
+    pub fn decrypt_url(&self, url: &Url) -> Result<Url, Error> {
         use url::ParseError::RelativeUrlWithoutBase as E;
         let mut segs = url.path_segments().ok_or(E)?;
         let scheme_port = segs.next().ok_or(E)?;
@@ -111,7 +111,7 @@ impl Config {
 fn t() -> Result<(), Error> {
     let conf = Config::default();
     assert_eq!(
-        conf.encrypt_url("https://baidu.com/".parse()?)?,
+        conf.encrypt_url(&"https://baidu.com/".parse()?)?,
         "https://csvpn.lingnan.edu.cn/https/77726476706e69737468656265737421f2f64898327e6b5f73/"
             .parse()?
     );
