@@ -4,6 +4,9 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT"
 
+description = "wrd webvpn converter"
+repository = "https://github.com/mcitem/webvpn-converter"
+
 [dependencies]
 aes = "0.9.1"
 hex = "0.4.3"
