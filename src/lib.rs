@@ -110,10 +110,11 @@ impl Config {
 #[test]
 fn t() -> Result<(), Error> {
     let conf = Config::default();
-    assert_eq!(
-        conf.encrypt_url(&"https://baidu.com/".parse()?)?,
-        "https://csvpn.lingnan.edu.cn/https/77726476706e69737468656265737421f2f64898327e6b5f73/"
-            .parse()?
-    );
+    let i = Url::parse("https://baidu.com/")?;
+    let o = Url::parse(
+        "https://csvpn.lingnan.edu.cn/https/77726476706e69737468656265737421f2f64898327e6b5f73/",
+    )?;
+    assert_eq!(conf.encrypt_url(&i)?, o);
+    assert_eq!(conf.decrypt_url(&o)?, i);
     Ok(())
 }
