@@ -1,0 +1,12 @@
+[package]
+name = "webvpn-converter"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+aes = "0.9.1"
+hex = "0.4.3"
+url = "2.5.8"
+cfb-mode = "0.9.1"
+thiserror = "2.0.18"
